@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Coffee Barista | Brew your mood</title>
+    <meta name="description" content="A cozy café run by four ghost baristas. Brew a coffee from your mood or your favourite song, flip through your brew journal, and spill some anonymous gossip.">
+    <link rel="preload" href="/fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/caveat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/barista.css">
+    <link rel="icon" type="image/png" href="/favicon.png">
+</head>
+<body>
+
+<div class="bean-sky" id="cafeBeans" aria-hidden="true"></div>
+
+<!-- =====================================================================
+     DASHBOARD: the café front (fits one screen, no page scrolling)
+     ===================================================================== -->
+<main class="dashboard" id="dashboard">
+
+    <section class="brand" aria-labelledby="brandName">
+        <div class="brand-logo-wrap">
+            <div class="steam steam--logo" aria-hidden="true"><span></span><span></span><span></span></div>
+            <img src="/coffee-sticker1-cut.png" alt="" class="brand-sticker brand-sticker--iced" aria-hidden="true">
+            <img src="/logo-mark.png" alt="Coffee Barista logo: a ghost sipping coffee in a round window" class="brand-logo">
+            <img src="/coffee-art5-cut.png" alt="" class="brand-sticker brand-sticker--latte" aria-hidden="true">
+        </div>
+        <h1 id="brandName" class="brand-name">Coffee Barista</h1>
+        <p class="brand-tagline">Life happens. Coffee helps. Ghosts brew.</p>
+
+        <figure class="quote-card" aria-labelledby="quoteLabel">
+            <figcaption id="quoteLabel" class="quote-label">Today's coffee wisdom</figcaption>
+            <blockquote id="quoteText" aria-live="polite">Coffee first. Existential crisis later.</blockquote>
+            <button type="button" class="link-btn" id="quoteNext">Pour another thought</button>
+        </figure>
+
+        <p class="cups-stamp" aria-live="polite">
+            <strong id="cupsCount">…</strong>
+            <span id="cupsLabel">cups brewed in this café</span>
+        </p>
+    </section>
+
+    <section class="menu" aria-label="What would you like to do?">
+        <!-- Card 1: Mood (Bean) -->
+        <button type="button" class="card card--mood" data-open="mood" aria-haspopup="dialog" aria-controls="room-mood">
+            <span class="card-who">Bean, head barista</span>
+            <span class="card-title">What's brewing in your head?</span>
+            <span class="card-sub">Tell me your mood. I'll turn it into coffee.</span>
+            <span class="card-cta">Step up to the counter</span>
+            <span class="card-deco card-deco--steam" aria-hidden="true"></span>
+            <img src="/coffee-ghost1-cut.png" alt="" class="ghost ghost--card ghost--bean">
+            <span class="bubble bubble--card" data-lines="mood">Hey hey! Tell me how you're feeling. I've got just the brew for you.</span>
+        </button>
+
+        <!-- Card 2: Song (Tempo) -->
+        <button type="button" class="card card--song" data-open="song" aria-haspopup="dialog" aria-controls="room-song">
+            <span class="card-who">Tempo, resident DJ</span>
+            <span class="card-title">What's on repeat?</span>
+            <span class="card-sub">Your playlist has a coffee personality. Let's find it.</span>
+            <span class="card-caption" id="songCaption">One song. One cup. One perfect vibe.</span>
+            <span class="card-cta">Drop the needle</span>
+            <span class="card-vinyl" aria-hidden="true"></span>
+            <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="notes" aria-hidden="true"><i>♪</i><i>♫</i><i>♪</i></span>
+            <img src="/coffee-ghost2-cut.png" alt="" class="ghost ghost--card ghost--tempo">
+            <span class="bubble bubble--card" data-lines="song">Okay DJ! What's that one song you can't stop playing? Let me brew to its beat.</span>
+        </button>
+
+        <!-- Card 3: Gossip (Whisp and Crisp) -->
+        <button type="button" class="card card--gossip" data-open="gossip" aria-haspopup="dialog" aria-controls="room-gossip">
+            <span class="card-who">Whisp &amp; Crisp</span>
+            <span class="card-title">The Coffee Confessional</span>
+            <span class="card-sub">Spill the tea. Or coffee. We don't judge.</span>
+            <span class="card-cta">Pull up a chair</span>
+            <img src="/coffee-ghost4-cut.png" alt="" class="ghost ghost--card ghost--whisp" data-ghost="whisp">
+            <span class="bubble bubble--card" data-lines="gossip">Psst… the hottest conversations happen over coffee. What happens in this café stays in this café.</span>
+        </button>
+
+        <!-- Card 4: Diary (Mocha) -->
+        <button type="button" class="card card--diary" data-open="diary" aria-haspopup="dialog" aria-controls="room-diary">
+            <span class="card-who">Mocha, the café's memory</span>
+            <span class="card-title">Your little coffee diary</span>
+            <span class="card-sub">Every cup tells a story.</span>
+            <span class="card-cta">Open the journal</span>
+            <img src="/coffee-ghost3-cut.png" alt="" class="ghost ghost--card ghost--mocha">
+            <span class="bubble bubble--card" data-lines="diary">Remember that coffee you loved last Tuesday? I've got receipts.</span>
+        </button>
+    </section>
+</main>
+
+<!-- =====================================================================
+     ROOM: Mood brewing with Bean
+     ===================================================================== -->
+<section class="room room--mood" id="room-mood" role="dialog" aria-modal="true" aria-labelledby="moodTitle" hidden>
+    <header class="room-bar">
+        <button type="button" class="back-btn" data-close>Back to the café</button>
+        <h2 id="moodTitle" class="room-title">Bean's coffee counter</h2>
+    </header>
+    <div class="room-body">
+        <aside class="stage" aria-hidden="false">
+            <p class="bubble bubble--stage" id="beanSays" aria-live="polite">Welcome back, human! What's happening in that little head of yours today?</p>
+            <img src="/coffee-ghost1-cut.png" alt="Bean, the ghost barista, holding a steaming cup" class="ghost ghost--stage">
+            <div class="stage-floor" aria-hidden="true"></div>
+        </aside>
+
+        <div class="room-content" id="moodContent">
+            <!-- form view -->
+            <form id="moodForm" class="view view--form" novalidate>
+                <fieldset class="step">
+                    <legend>How are you feeling?</legend>
+                    <div class="mood-grid" id="moodGrid"></div>
+                    <p class="field-hint" id="moodHint" role="status"></p>
+                </fieldset>
+
+                <div class="spill" id="spill" hidden>
+                    <div class="spill-body">
+                        <p class="spill-title" id="spillTitle">Rough day, huh?</p>
+                        <p class="spill-sub" id="spillSub">Would you like to spill the beans? ☕</p>
+                        <button type="button" class="link-btn" id="spillToggle" aria-expanded="false" aria-controls="spillBox">Spill the beans</button>
+                        <div id="spillBox" class="spill-box" hidden>
+                            <label for="story">What's been brewing in that head of yours?</label>
+                            <textarea id="story" maxlength="400" rows="2" placeholder="Exams are killing me… / Finally got engaged! / Just need a little break." autocomplete="off"></textarea>
+                            <div class="spill-meta">
+                                <p class="privacy-note">Only a funny anonymous nickname comes out of this box. Your words are never saved or shown to anyone.</p>
+                                <span class="char-count"><span id="storyCount">0</span>/400</span>
+                            </div>
+                            <button type="button" class="link-btn" id="spillSkip">Skip, keep it a secret</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-foot">
+                    <fieldset class="step step--inline">
+                        <legend>Hot, iced, or chaos?</legend>
+                        <div class="pill-row" id="tempRow"></div>
+                    </fieldset>
+                    <button type="submit" class="btn btn-brew" id="brewButton">Brew my mood</button>
+                </div>
+            </form>
+
+            <!-- brewing + result views are filled by JS -->
+            <div class="view view--brewing" id="moodBrewing" hidden></div>
+            <div class="view view--result" id="moodResult" hidden></div>
+        </div>
+    </div>
+</section>
+
+<!-- =====================================================================
+     ROOM: Song brewing with Tempo
+     ===================================================================== -->
+<section class="room room--song" id="room-song" role="dialog" aria-modal="true" aria-labelledby="songTitle" hidden>
+    <header class="room-bar">
+        <button type="button" class="back-btn" data-close>Back to the café</button>
+        <h2 id="songTitle" class="room-title">The Brew Beat Station</h2>
+    </header>
+    <div class="room-body">
+        <aside class="stage stage--song">
+            <p class="bubble bubble--stage" id="tempoSays" aria-live="polite">Drop the song that's living rent-free in your head. I'll turn its vibe into a cup.</p>
+            <span class="notes notes--stage" aria-hidden="true"><i>♪</i><i>♫</i><i>♪</i><i>♬</i></span>
+            <img src="/coffee-ghost2-cut.png" alt="Tempo, the ghost DJ, wearing headphones and holding a mug" class="ghost ghost--stage ghost--groove">
+            <span class="wave wave--stage" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </aside>
+
+        <div class="room-content" id="songContent">
+            <form id="songForm" class="view view--form song-form" novalidate>
+                <div class="song-left">
+                    <label class="song-label" for="songInput">Which song is stuck in your head?</label>
+                    <div class="combo">
+                        <input id="songInput" type="text" autocomplete="off" maxlength="120"
+                               placeholder="e.g. Kesariya Arijit Singh"
+                               role="combobox" aria-expanded="false" aria-controls="songSuggest" aria-autocomplete="list">
+                        <ul id="songSuggest" class="suggest" role="listbox" hidden></ul>
+                    </div>
+                    <p class="song-help" id="songHint" role="status">Pick a suggestion to put the record on the turntable.</p>
+                    <div class="chip-row" id="songExamples" aria-label="Try one of these"></div>
+
+                    <fieldset class="step step--inline">
+                        <legend>Hot, iced, or chaos?</legend>
+                        <div class="pill-row" id="songTempRow"></div>
+                    </fieldset>
+                    <button type="submit" class="btn btn-brew" id="songBrewButton">Brew this song</button>
+                </div>
+
+                <div class="turntable" id="turntable">
+                    <div class="deck">
+                        <div class="platter">
+                            <div class="record" id="record">
+                                <img id="recordLabel" src="/logo-mark.png" alt="">
+                            </div>
+                        </div>
+                        <div class="tonearm" aria-hidden="true"></div>
+                    </div>
+                    <div class="now-playing">
+                        <p class="np-title" id="npTitle">No record yet</p>
+                        <p class="np-artist" id="npArtist">Type a song to pick one</p>
+                        <button type="button" class="btn btn-small btn-cream" id="previewBtn" hidden aria-pressed="false">Play 30s preview</button>
+                    </div>
+                </div>
+            </form>
+
+            <div class="view view--brewing" id="songBrewing" hidden></div>
+            <div class="view view--result" id="songResult" hidden></div>
+        </div>
+    </div>
+</section>
+
+<!-- =====================================================================
+     ROOM: Brew journal with Mocha
+     ===================================================================== -->
+<section class="room room--diary" id="room-diary" role="dialog" aria-modal="true" aria-labelledby="diaryTitle" hidden>
+    <header class="room-bar">
+        <button type="button" class="back-btn" data-close>Back to the café</button>
+        <h2 id="diaryTitle" class="room-title">Your Little Brew Journal</h2>
+    </header>
+    <div class="room-body">
+        <aside class="stage">
+            <p class="bubble bubble--stage" id="mochaSays" aria-live="polite">Every cup, every mood, every little moment. I wrote them all down.</p>
+            <img src="/coffee-ghost3-cut.png" alt="Mocha, the ghost in a green beanie, reading a book next to a cup of coffee" class="ghost ghost--stage">
+        </aside>
+
+        <div class="room-content journal">
+            <div class="journal-page journal-page--list">
+                <div class="journal-tools">
+                    <div class="filter" role="group" aria-label="Show">
+                        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+                        <button type="button" class="filter-btn" data-filter="mood" aria-pressed="false">Moods</button>
+                        <button type="button" class="filter-btn" data-filter="song" aria-pressed="false">Songs</button>
+                    </div>
+                    <span class="journal-count" id="diaryCount"></span>
+                </div>
+                <p class="status-line" id="memStatus" role="status"></p>
+                <ol class="entries" id="memShelf" aria-label="Past coffees"></ol>
+                <div class="journal-empty" id="memEmpty" hidden>
+                    <p class="journal-empty-title" id="memEmptyTitle">No cups in the journal yet.</p>
+                    <p id="memEmptyText">Brew your first coffee and Mocha will write it down here.</p>
+                </div>
+            </div>
+            <article class="journal-page journal-page--detail" id="diaryDetail" aria-live="polite">
+                <div class="journal-placeholder">
+                    <img src="/coffee-art7.jpg" alt="" class="journal-placeholder-art">
+                    <p>Pick a cup from the list to read its page.</p>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- =====================================================================
+     ROOM: Gossip with Whisp and Crisp
+     ===================================================================== -->
+<section class="room room--gossip" id="room-gossip" role="dialog" aria-modal="true" aria-labelledby="gossipTitle" hidden>
+    <div class="bean-sky bean-sky--room" id="beanSky" aria-hidden="true"></div>
+    <header class="room-bar">
+        <button type="button" class="back-btn" data-close>Back to the café</button>
+        <h2 id="gossipTitle" class="room-title">The After-Hours Coffee Club</h2>
+    </header>
+    <div class="room-body">
+        <aside class="stage">
+            <p class="bubble bubble--stage" id="whispSays" aria-live="polite">Psst… you've got something to spill?</p>
+            <img src="/coffee-ghost4-cut.png" alt="Whisp and Crisp, the secretive ghosts" class="ghost ghost--stage ghost--whisp ghost--wander" data-ghost="whisp">
+            <p class="stage-note">Shhh… the coffee is hot and so is the gossip.</p>
+        </aside>
+
+        <div class="room-content board">
+            <form class="composer" id="composer" novalidate>
+                <div class="composer-top">
+                    <span class="ghost-avatar" id="myAvatar" aria-hidden="true"></span>
+                    <p>Posting as <strong id="myAlias">…</strong></p>
+                    <button type="button" class="link-btn" id="shuffleAlias">Shuffle name</button>
+                </div>
+                <label for="gossipText" class="sr-only">Your anonymous gossip</label>
+                <textarea id="gossipText" maxlength="280" rows="2" placeholder="The barista definitely has a crush on the croissant guy…"></textarea>
+                <div class="composer-bottom">
+                    <p class="privacy-note">No names, no logins. Emails, numbers, links and @handles are hidden automatically.</p>
+                    <span class="char-count"><span id="gossipCount">0</span>/280</span>
+                    <button type="submit" class="btn btn-burgundy btn-small" id="gossipPost">Pin it to the board</button>
+                </div>
+                <p class="field-hint" id="gossipHint" role="status"></p>
+            </form>
+
+            <div class="feed-tools">
+                <div class="filter" role="group" aria-label="Sort gossip">
+                    <button type="button" class="filter-btn" data-sort="new" aria-pressed="true">Newest</button>
+                    <button type="button" class="filter-btn" data-sort="hot" aria-pressed="false">Hottest</button>
+                </div>
+                <button type="button" class="link-btn" id="gossipRefresh">Refresh</button>
+            </div>
+            <p class="status-line" id="gossipStatus" role="status"></p>
+            <ul class="feed" id="feed" aria-label="Gossip pinned to the board"></ul>
+            <div class="journal-empty" id="feedEmpty" hidden>
+                <p class="journal-empty-title">It's quiet in here…</p>
+                <p>No gossip yet. Be the first ghost to spill something.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<audio id="previewAudio" preload="none"></audio>
+
+<script src="/js/common.js" defer></script>
+<script src="/js/ui.js" defer></script>
+<script src="/js/barista.js" defer></script>
+<script src="/js/diary.js" defer></script>
+<script src="/js/gossip.js" defer></script>
+<script src="/js/app.js" defer></script>
+</body>
+</html>
