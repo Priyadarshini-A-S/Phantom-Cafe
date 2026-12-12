@@ -2,48 +2,17 @@
 
 ---
 
-☕ Coffee Barista — Learn Spring AI by Building an AI Application
+☕ Phantom Cafe Application 
 
 Your mood. Your coffee. Powered by Generative AI.
 
-🎯 MAIN LEARNING AGENDA: SPRING AI
+🎯 SPRING AI
 
 This hands-on project focuses on understanding Spring AI and how Java applications interact with Large Language Models (LLMs).
 
 Coffee Barista is the practical application we build to explore Spring AI, integrate Google Gemini, experiment with prompts, and develop an AI-powered application using Java.
 
-⸻
-
-🎯 1. What Will You Learn?
-
-Spring AI is the central focus of this project.
-
-You will learn:
-
-* What Spring AI is and why Java developers need it.
-* How Spring AI integrates with Spring Boot.
-* How to connect Google Gemini to a Java application.
-* How to use Spring AI’s ChatClient.
-* How system prompts and user prompts work.
-* How to send dynamic user inputs to an LLM.
-* How to receive AI-generated responses.
-* How to expose AI functionality through REST APIs.
-* How to build applications powered by Generative AI.
-
-☕ 2. What Are We Building?
-
-Coffee Barista is an AI-powered coffee recommendation application.
-
-Users select their mood and coffee temperature preference. Google Gemini generates a personalised coffee recommendation through Spring AI.
-
-Example inputs:
-
-* Sleepy + Hot
-* Happy + Cold
-* Stressed + Any
-* Energetic + Cold
-
-🧠 3. Application Architecture
+ Application Architecture
 
        USER INPUT
      Mood + Temperature
@@ -70,7 +39,7 @@ Example inputs:
              v
        FRONTEND DISPLAY
 
-🛠️ 4. Technology Stack
+🛠️ Technology Stack
 
 Technology	Purpose
 Java 24	Backend programming
@@ -81,7 +50,7 @@ Maven	Dependency management
 HTML, CSS, JavaScript	Frontend
 REST API	Frontend-backend communication
 
-💻 5. Prerequisites
+💻  Prerequisites
 
 You need:
 
@@ -95,7 +64,7 @@ You need:
 
 No Node.js, Python or Docker is required. The application needs a MySQL database.
 
-🚀 6. Getting Started
+🚀  Getting Started
 
 Step 1 — Clone the Repository
 
@@ -168,7 +137,7 @@ Select your mood, choose a temperature preference and click Brew My Coffee.
 
 Your AI Barista is ready! ☕
 
-🔍 7. Explore Spring AI — The Heart of This Project
+🔍  Explore Spring AI — The Heart of This Project
 
 Open:
 
@@ -211,33 +180,7 @@ content()	Retrieves the generated response
 
 This is the most important part of the project. Understand how Spring AI connects your Java application to Gemini.
 
-🧪 8. Hands-On Spring AI Challenges
-
-After successfully running the application, try these:
-
-Challenge	Learning Concept
-Change the barista’s personality	System prompts
-Add more mood options	Dynamic user prompts
-Add dietary preferences	Context-aware prompting
-Improve coffee recommendations	Prompt engineering
-Return structured recipe information	Structured output
-Build a coffee FAQ assistant	Conversational AI
-
-📚 9. Learning Outcomes
-
-By completing this project, you will understand:
-
-1. Spring AI fundamentals.
-2. Spring AI integration with Spring Boot.
-3. Google Gemini configuration.
-4. Spring AI ChatClient.
-5. System prompts and user prompts.
-6. Dynamic input handling.
-7. AI-generated responses in Java.
-8. REST API integration.
-9. Building a complete Generative AI application.
-
-📁 10. Project Structure
+📁  Project Structure
 
 coffee-barista/
 │
@@ -258,43 +201,5 @@ coffee-barista/
 ├── mvnw.cmd
 └── README.md
 
-🐛 11. Common Issues
-
-Issue	What to Check
-Java not recognised	Check Java 24 installation
-API key error	Verify GEMINI_API_KEY
-Port 8080 occupied	Check which application is using the port
-Application not opening	Check Spring Boot startup logs
-Database connection error	Verify MYSQL_URL, MYSQL_USERNAME and MYSQL_PASSWORD
-Gemini request failing	Check API key, model access and quota
-
-🌟 12. Where Can You Go Next?
-
-The Spring AI concepts explored here can be applied to:
-
-* AI chatbots
-* Document question-answering systems
-* AI research assistants
-* Intelligent business applications
-* Customer support assistants
-* AI-powered recommendation systems
-
-Coffee Barista is just the beginning!
-
-⸻
-
-☕ Final Thought
-
-Don’t just learn how to call an AI API. Learn how to build AI-powered applications using Spring AI.
-
-Understand the framework. Experiment with prompts. Explore the code. Build something of your own.
-
-Learn Spring AI. Build with Java. Create with Generative AI. 🚀
-
-⸻
-
-Project: Coffee Barista
-Main Learning Agenda: Spring AI
-LLM: Google Gemini
 Backend: Java + Spring Boot
 Repository: https://github.com/BytesofSurajm/coffee-barista
